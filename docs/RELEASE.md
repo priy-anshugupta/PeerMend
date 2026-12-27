@@ -29,7 +29,7 @@ The saved checker output used port 15173 for an isolated release test. The scrip
 
 ## Publication gate
 
-Wrangler authorization timed out during preparation. No Cloudflare deployment or public GitHub repository has been created by this release. These steps require the owner’s approved account and the intended workers.dev subdomain. Do not enable billing or change the account plan.
+Deployment requires the owner’s authorized account and the intended workers.dev subdomain. Do not enable billing or change the account plan.
 
 1. Verify **Workers Free** on the intended account. Check [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [Workers AI limits](https://developers.cloudflare.com/workers-ai/platform/pricing/). The account plan enforces the free allowance. The build flag records operator confirmation only and does not query billing. If the account changes plans, remove the AI binding before any further inference.
 2. Authenticate using the installed Wrangler CLI through the account owner's browser. Check the target with `npx wrangler whoami`. Confirm that the two Worker names are available or already belong to this project. Do not overwrite unrelated services.
