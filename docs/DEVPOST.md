@@ -1,5 +1,7 @@
 # PeerMend
 
+[Live project](https://peermend.priy-anshugupta.workers.dev/) · [Interactive Playground](https://peermend.priy-anshugupta.workers.dev/?demo) · [Open-source code](https://github.com/priy-anshugupta/PeerMend)
+
 **Tagline**  
 Catch broken agent handoffs, test a repair in isolation and verify the result before deploying.
 
@@ -19,7 +21,7 @@ The Playground goes a step further. A controlled caller requests a delivery quot
 
 React and TypeScript provide the workbench. Cognizant’s browser runtime loads the network descriptions and handles agent delegation. A case lead can delegate to discovery, diagnosis, repair planning and verification specialists. They read evidence through six registered actions. The test verdict comes from deterministic assertions. XState manages review and consent, and IndexedDB keeps recent traces on the device.
 
-The application includes a local Ollama integration and a two-Worker deployment target. The scripted Playground supplies reproducible model responses while exercising the browser runtime and cross-origin action bridge. Its traces are separate from user data.
+The published site runs on two Cloudflare Workers with separate origins. The live assistant uses Workers AI. Developers can also run the app locally with Ollama. The scripted Playground supplies reproducible model responses while exercising the browser runtime and cross-origin action bridge. Its traces are separate from user data.
 
 ## Challenges and lessons
 
@@ -43,7 +45,7 @@ TypeScript, React, Vite, Cognizant Agentic Web runtime, XState, Ajv, IndexedDB, 
 
 ## Submission preparation
 
-Keep this section out of the public description. Attach [the failed handoff](failure.png), [review](review.png), [the verified repair](verified.png) and [the mismatched receipt](negative-control.png). Add the verified public site and public YouTube links. Include the repository URL if published. Identify the model mode shown in the video. Do not claim a hosted model run before testing it.
+Keep this section out of the public description. Attach [the failed handoff](failure.png), [review](review.png), [the verified repair](verified.png) and [the mismatched receipt](negative-control.png). Include the project and source links above, add the public YouTube link and identify the model mode shown in the video.
 
 ## Recording script · aim for 100–110 seconds
 

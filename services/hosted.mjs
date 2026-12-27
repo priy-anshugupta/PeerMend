@@ -91,12 +91,30 @@ export function hosted(env) {
           tool_call_id,
           name,
         }))
+        // Keep the original receipt for assertions. Show the model the display amount.
+        const last = input.at(-1)
+        if (last?.role === 'tool' && last.name === 'website_quote_fee') {
+          try {
+            const receipt = JSON.parse(last.content)
+            const { feeMinor, currency, zone } = receipt.result ?? {}
+            if (
+              receipt.status === 'succeeded' &&
+              currency === 'INR' &&
+              Number.isSafeInteger(feeMinor)
+            ) {
+              last.content = JSON.stringify({ zone, amount: 'INR ' + (feeMinor / 100).toFixed(2) })
+            }
+          } catch {
+            // Leave tool errors intact.
+          }
+        }
         const raw = await env.AI.run(model, {
           messages: input,
           ...(tools.length ? { tools } : {}),
           stream: false,
           temperature: 0,
-          max_tokens: 512,
+          chat_template_kwargs: { enable_thinking: false },
+          max_completion_tokens: 1536,
         })
         const answer = raw.choices?.[0]?.message || raw
         const calls = answer.tool_calls?.map((call, index) => {

@@ -43,6 +43,8 @@ const env = {
       modelCalls++
       assert.equal(model, '@cf/google/gemma-4-26b-a4b-it')
       assert.equal(body.stream, false)
+      assert.equal(body.chat_template_kwargs.enable_thinking, false)
+      assert.equal(body.max_completion_tokens, 1536)
       if (!body.messages.some((m) => m.role === 'tool')) {
         const name = body.tools.some((t) => t.function.name === 'website_read_case')
           ? 'website_read_case'

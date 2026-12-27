@@ -1,5 +1,11 @@
 # PeerMend
 
+[Open PeerMend](https://peermend.priy-anshugupta.workers.dev/) · [Dashboard](https://peermend.priy-anshugupta.workers.dev/#/dashboard) · [Try the Playground](https://peermend.priy-anshugupta.workers.dev/?demo) · [Public manifest](https://peermend.priy-anshugupta.workers.dev/agent-manifest.json)
+
+**Try the repair in a minute.** Open the Playground, select **Run test** and approve the read. Inspect the missing network, then select **Review repair** and **Try in sandbox**. Approve the replay and check the receipt. **Test wrong amount** shows how a completed action can still fail verification.
+
+The hosted app uses a separate [peer site](https://peermend-peer.priy-anshugupta.workers.dev/). The guided Playground runs with scripted model responses by default. To use a live model choose **Settings → Cloudflare Workers AI**. On the hosted site, questions sent to the homepage assistant and optional live inference use the site's Workers AI allocation. Avoid sensitive inputs. Check results and registry entries remain in your browser.
+
 PeerMend checks how one Open Agentic Web network connects to another. Enter your own network URLs to inspect the published handoff, compare a proposed link change in memory, or verify an action receipt supplied by your staging caller.
 
 [Product requirements](PRD.md) · [Daylight preview](docs/workbench.png) · [Graphite preview](docs/graphite.png)
@@ -14,7 +20,7 @@ The Playground keeps its own history. Use **Scenarios** for local publishing, re
 
 ## Start locally
 
-Use Node 22.18 or later. The dependencies are already installed in this workspace. For a fresh checkout, use `npm ci --legacy-peer-deps`.
+Use Node 22.18 or later. For a fresh checkout, use `npm ci --legacy-peer-deps`.
 
 ```sh
 npm run dev
@@ -109,7 +115,7 @@ The optional demonstration and its CLI use a fixed synthetic read. The default w
 
 ## Scope and attribution
 
-This version supports local operation and separate Cloudflare Workers for the caller and partner. Public conformance must be checked against the final HTTPS addresses. Monitoring stops when the workspace closes. For third-party websites the workbench checks public JSON, and action evidence comes from the caller's staging adapter. The Playground executes the controlled read.
+This version supports local operation and separate Cloudflare Workers for the caller and partner. See the [public test report](docs/conformance-public.txt) for the scripted conformance run. Monitoring stops when the workspace closes. For third-party websites the workbench checks public JSON, and action evidence comes from the caller's staging adapter. The Playground executes the controlled read.
 
 The browser runtime in `public/runtime` is copied unchanged from [Cognizant AI Lab's agentic-web repository](https://github.com/cognizant-ai-labs/agentic-web/tree/3655714f0182f834c561b78ba012a9c604b569c1/skills/agentify-website/runtime) under Apache 2.0. See [LICENSE](LICENSE) and [upstream notes](public/runtime/README.md). The interface uses Geist and Geist Mono via Fontsource and Lucide icons. The animated contour field and brand marks are original SVG graphics.
 
