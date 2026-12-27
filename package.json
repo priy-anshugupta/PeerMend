@@ -1,0 +1,46 @@
+{
+  "name": "peermend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server.mjs --production",
+    "test": "vitest run",
+    "test:browser": "node tests/browser.mjs",
+    "peermend": "node cli.mjs",
+    "test:delegation": "node tests/live-path.mjs",
+    "test:repeat": "node tests/repeat.mjs",
+    "test:edge": "node tests/edge.mjs",
+    "check:cloudflare": "npm run build && node tools/cloudflare.mjs",
+    "publish:cloudflare": "npm run build && node tools/cloudflare.mjs --publish",
+    "test:console": "node tests/console.mjs",
+    "test:workspace": "node tests/workspace.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@xstate/react": "^6.0.0",
+    "ajv": "^8.17.1",
+    "idb-keyval": "^6.2.2",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "xstate": "^5.24.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright-core": "1.66.1",
+    "prettier": "^3.7.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0",
+    "wrangler": "4.172.1"
+  }
+}

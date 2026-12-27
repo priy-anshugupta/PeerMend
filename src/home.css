@@ -1,0 +1,576 @@
+.pmHome {
+  background: #fff;
+  color: #191a19;
+  color-scheme: light;
+  --ink: #191a19;
+  --purple: #c54413;
+  overflow: clip;
+}
+.pmHome a {
+  color: inherit;
+  font-weight: 530;
+}
+.pmHome p {
+  color: #5e605d;
+  line-height: 1.55;
+}
+.pmHome i {
+  color: #fa5725;
+  font-style: normal;
+}
+.pmHome em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.067em;
+  font-size: 1.065em;
+}
+.pmBrand {
+  display: inline-flex;
+  gap: 7px;
+  color: var(--ink);
+  letter-spacing: -1.3px;
+  font-size: 23px;
+  font-weight: 725 !important;
+  line-height: 1;
+}
+.pmLimit {
+  width: min(87%, 1370px);
+  margin: auto;
+}
+.pmTop,
+.pmFoot,
+.pmFinish > .pmLimit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pmTop {
+  height: 90px;
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid #dfdfda;
+}
+.pmLinks {
+  display: flex;
+  gap: clamp(20px, 3vw, 54px);
+}
+.pmLinks svg.lucide {
+  width: 14px;
+  margin-left: -5px;
+}
+.pmMenu {
+  display: none;
+}
+.pmHome .pmBlack,
+.pmHome .pmOrange,
+.pmButtons a {
+  border-radius: 9px;
+  padding: 0 20px;
+  height: 50px;
+  letter-spacing: -0.25px;
+  font-size: 15px;
+  font-weight: 570;
+  transition: 0.22s ease;
+}
+.pmHome .pmBlack {
+  background: #1c1d1b;
+  color: white;
+  height: 42px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.pmHome .pmOrange {
+  color: white;
+  background: #ed4e1a;
+  box-shadow:
+    inset 0 1px #ff986e,
+    0 2px 4px #9e3d161f;
+  border: 1px solid #da4917;
+  gap: 18px;
+}
+.pmButtons a + a {
+  background: #fff;
+  border: 1px solid #d6d7d2;
+  box-shadow: 0 2px 3px #14130908;
+}
+.pmButtons a + a svg {
+  width: 15px;
+}
+.pmButtons a:hover,
+.pmHome .pmBlack:hover,
+.pmHome .pmOrange:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px #17150919;
+}
+.pmLinks > *:hover,
+.pmFoot a:not(.pmBrand):hover {
+  color: #db481a;
+}
+.pmHero {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  padding: clamp(50px, 5vw, 90px) 0;
+  min-height: min(75vh, 790px);
+}
+.pmKicker,
+.pmArt span,
+.pmPhoto > div,
+.pmSequence small {
+  font:
+    500 11px Mono,
+    monospace;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pmKicker span {
+  width: 8px;
+  height: 8px;
+  background: #fa5725;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #fa57251a;
+  margin-left: 4px;
+}
+.pmIntro {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.pmIntro > * {
+  pointer-events: auto;
+}
+.pmHero h1,
+.pmHome h2 {
+  font-size: clamp(46px, 6.08vw, 96px);
+  font-weight: 535;
+  letter-spacing: -0.078em;
+  line-height: 1.025;
+  margin: 27px 0 24px;
+}
+.pmHero h1 {
+  white-space: nowrap;
+}
+.pmHero p {
+  font-size: clamp(16px, 1.38vw, 21px);
+  max-width: 24em;
+  letter-spacing: -0.025em;
+}
+.pmButtons {
+  display: flex;
+  gap: 13px;
+  margin-top: 35px;
+}
+.pmArt {
+  aspect-ratio: 1.17;
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+.pmArt video {
+  position: absolute;
+  width: 106%;
+  left: -3%;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: brightness(1.037);
+  mix-blend-mode: multiply;
+}
+.pmArt > svg.lucide {
+  position: absolute;
+  stroke: #969790;
+  stroke-width: 1.2;
+  width: 15px;
+  height: 15px;
+}
+.pmArt > svg:nth-of-type(2),
+.pmArt > svg:nth-of-type(4) {
+  right: 0;
+}
+.pmArt > svg:nth-of-type(n + 3) {
+  bottom: 0;
+}
+.pmArt span {
+  position: absolute;
+  bottom: 0;
+  left: 31px;
+  color: #767873;
+  font-size: 10px;
+}
+.pmArt button {
+  position: absolute;
+  bottom: -7px;
+  right: 32px;
+  border: 1px solid #d4d5d0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+}
+.pmArt button svg.lucide {
+  width: 13px;
+}
+.pmBelt,
+.pmDev {
+  border-block: 1px solid #dfdfda;
+  background: #f3f3ef;
+}
+.pmBelt .pmLimit,
+.pmFeatures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.pmBelt button {
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 33px 10%;
+  gap: 16px;
+  font-size: 19px;
+  letter-spacing: -0.65px;
+  line-height: 1.4;
+  border-left: 1px solid #dfdfda;
+}
+.pmBelt button:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+.pmBelt button:last-child {
+  padding-right: 0;
+}
+.pmBelt small {
+  display: block;
+  font-size: 13px;
+  font-weight: 420;
+  color: #676966;
+  letter-spacing: -0.15px;
+}
+.pmBelt button > svg:first-child,
+.pmFeatures div > svg.lucide {
+  width: 30px;
+  height: 30px;
+  color: #e94e1a;
+  stroke-width: 1.5;
+}
+.pmBelt button > svg:last-child {
+  margin-left: auto;
+  align-self: flex-start;
+  color: #8e8d88;
+}
+.pmBelt button:hover {
+  color: #dc4e20;
+}
+.pmSection {
+  padding: clamp(74px, 8.5vw, 142px) 0;
+}
+.pmHome h2 {
+  font-size: clamp(44px, 4.75vw, 77px);
+  margin: 22px 0 50px;
+}
+.pmWorkflow,
+.pmFAQ {
+  display: grid;
+  grid-template-columns: 41% 50%;
+  justify-content: space-between;
+}
+.pmSequence > div,
+.pmFAQ details {
+  border-top: 1px solid #d7d7d2;
+}
+.pmSequence button,
+.pmFAQ summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  width: 100%;
+  padding: 21px 0;
+  font-size: clamp(17px, 1.57vw, 24px);
+  text-align: left;
+  letter-spacing: -0.04em;
+}
+.pmSequence small {
+  color: #878780;
+}
+.pmSequence button svg {
+  margin-left: auto;
+}
+.pmSequence .active button svg,
+.pmFAQ details[open] svg {
+  transform: rotate(45deg);
+  color: #ef5021;
+}
+.pmSequence .active {
+  border-color: #f45a2a;
+}
+.pmSequence .active > div {
+  padding: 0 5% 26px 36px;
+}
+.pmSection p {
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 50ch;
+}
+.pmSection a {
+  margin-top: 22px;
+  color: #bd4017;
+}
+.pmPhoto {
+  background:
+    linear-gradient(0deg, #101010a6, transparent 60%),
+    url('/art/circuit.webp') center/cover #181818;
+  min-height: 420px;
+  border-radius: 16px;
+  padding: 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  transition: background-position 0.65s;
+}
+.pmScene1 {
+  background-position: 10% 80%;
+  background-size: 150%;
+}
+.pmScene2 {
+  background-position: 70% 30%;
+  background-size: 135%;
+}
+.pmScene3 {
+  background-position: 100% 80%;
+  background-size: 170%;
+}
+.pmPhoto strong {
+  font-size: clamp(50px, 6vw, 93px);
+  letter-spacing: -0.07em;
+  font-weight: 510;
+  animation: pmEnter 0.5s ease;
+}
+@keyframes pmEnter {
+  from {
+    opacity: 0.2;
+    transform: translateY(7px);
+  }
+}
+.pmFeatures {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+}
+.pmFeatures h3 {
+  font-size: 23px;
+  letter-spacing: -0.05em;
+  margin: 21px 0 10px;
+  font-weight: 555;
+}
+.pmFAQ summary {
+  font-size: 18px;
+  font-weight: 530;
+}
+.pmFAQ details p {
+  padding-bottom: 20px;
+}
+.pmAsk {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 8px 9px 8px 17px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+.pmAsk input {
+  min-width: 0;
+  background: none;
+  border: none;
+}
+.pmAsk button {
+  background: #222;
+  color: white;
+  border-radius: 7px;
+  padding: 10px;
+}
+.pmAsk p {
+  grid-column: 1/-1;
+  margin: 15px 0;
+}
+.pmFinish {
+  background: #191919 url('/art/circuit.webp') center 54% / cover;
+  background-blend-mode: multiply;
+  padding: 80px 0;
+}
+.pmFinish h2 {
+  color: white;
+  margin: 0;
+}
+.pmFoot {
+  gap: 30px;
+  padding: 38px 0;
+}
+.pmFoot .pmBrand {
+  margin-right: auto;
+}
+@media (max-width: 1000px) {
+  .pmLimit {
+    width: 91%;
+  }
+  .pmBelt button {
+    padding: 24px 6%;
+    gap: 10px;
+  }
+  .pmBelt button svg:last-child {
+    display: none;
+  }
+  .pmButtons a,
+  .pmButtons .pmOrange {
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  .pmHero {
+    min-height: 0;
+    padding: 75px 0;
+  }
+  .pmArt span {
+    display: none;
+  }
+  .pmWorkflow {
+    grid-template-columns: 47% 48%;
+  }
+}
+@media (max-width: 800px) {
+  .pmLinks {
+    display: none;
+  }
+  .pmMenu {
+    display: inline-flex;
+    padding: 8px;
+  }
+  .pmTop .pmBlack {
+    margin-left: auto;
+    margin-right: 12px;
+    font-size: 13px;
+    height: 38px;
+    padding: 0 11px;
+  }
+  .pmLinks.isOpen {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    top: 100%;
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 22px;
+  }
+  .pmTop {
+    height: 72px;
+  }
+  .pmBrand {
+    font-size: 20px;
+  }
+  .pmBrand img {
+    width: 29px;
+  }
+  .pmHero,
+  .pmWorkflow,
+  .pmFAQ,
+  .pmFeatures {
+    grid-template-columns: 100%;
+    gap: 34px;
+  }
+  .pmHero {
+    padding: 55px 0 38px;
+  }
+  .pmHero h1 {
+    font-size: min(11.8vw, 78px);
+    margin: 20px 0;
+  }
+  .pmHero p {
+    font-size: 17px;
+  }
+  .pmButtons {
+    margin-top: 24px;
+    gap: 9px;
+  }
+  .pmArt {
+    width: min(95%, 540px);
+    margin: auto;
+  }
+  .pmArt span {
+    display: flex;
+    font-size: 8px;
+    bottom: -10px;
+  }
+  .pmArt video {
+    width: 100%;
+    left: 0;
+  }
+  .pmBelt .pmLimit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pmBelt button {
+    border: none;
+    padding: 20px 0;
+    font-size: 17px;
+  }
+  .pmBelt button > svg:first-child {
+    width: 23px;
+  }
+  .pmBelt small {
+    font-size: 11px;
+  }
+  .pmPhoto {
+    min-height: 300px;
+  }
+  .pmFAQ h2 {
+    margin-bottom: 0;
+  }
+  .pmFinish .pmLimit,
+  .pmFoot {
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .pmFoot .pmBrand {
+    width: 100%;
+  }
+  .pmFoot {
+    font-size: 12px;
+    justify-content: center;
+  }
+  .pmSection {
+    padding: 60px 0;
+  }
+  .pmSection h2 {
+    font-size: 10vw;
+  }
+  .pmFAQ summary {
+    font-size: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .pmButtons a,
+  .pmButtons .pmOrange {
+    padding: 0 11px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .pmTop .pmBlack {
+    font-size: 12px;
+    margin-right: 3px;
+  }
+  .pmTop .pmBlack svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pmHome * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:root[data-motion='off'] * {
+  animation: none !important;
+  transition: none !important;
+}

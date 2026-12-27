@@ -1,0 +1,714 @@
+.pmStudio {
+  --side: 222px;
+  min-height: 100vh;
+  background: var(--wash);
+}
+.pmSide {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--side);
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px 14px;
+  overflow: auto;
+  z-index: 6;
+}
+.pmSide > div:first-child,
+.pmToolbar {
+  display: flex;
+  align-items: center;
+  height: 70px;
+  flex: none;
+  gap: 10px;
+}
+.pmSide > div:first-child {
+  padding-left: 9px;
+  justify-content: space-between;
+}
+.pmSide > div:first-child button,
+.pmHamburger {
+  display: none;
+}
+.pmSide small {
+  margin: 28px 13px 9px;
+  font:
+    500 10px Mono,
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.pmSide > a,
+.pmSideEnd > a {
+  justify-content: flex-start;
+  color: var(--sub);
+  width: 100%;
+  gap: 12px;
+  font-size: 13.5px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-weight: 510;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.pmSide > a:hover,
+.pmSideEnd > a:hover {
+  background: var(--tint);
+  color: var(--ink);
+}
+.pmSide a[aria-current] {
+  color: var(--purple);
+  background: var(--warm);
+  font-weight: 600;
+}
+.pmSide > a svg + svg {
+  margin-left: auto;
+  width: 14px;
+}
+.pmSideEnd {
+  margin-top: auto;
+  padding-top: 34px;
+}
+.pmSideEnd > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 21px 7px 7px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 565;
+}
+.pmSideEnd > div svg.lucide,
+.pmGlyph {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--sub);
+  flex: none;
+}
+.pmSideEnd span {
+  display: block;
+  color: var(--sub);
+  font-size: 11px;
+  margin-top: 2px;
+  font-weight: 400;
+}
+.pmDesk {
+  margin-left: var(--side);
+}
+.pmToolbar {
+  padding: 0 3.5%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  height: 65px;
+}
+.pmToolbar a,
+.pmToolbar button,
+.pmToolbar > svg {
+  color: var(--sub);
+}
+.pmToolbar b {
+  font-weight: 550;
+}
+.pmToolbar > div {
+  margin-left: auto;
+  display: flex;
+  gap: 19px;
+  align-items: center;
+}
+.pmToolbar > div > * {
+  min-height: 35px;
+}
+.pmToolbar a:hover,
+.pmToolbar button:hover {
+  color: var(--purple);
+}
+.pmToolbar .pmWatching {
+  color: var(--green);
+}
+.pmDesk .shell {
+  width: 93%;
+  max-width: 1470px;
+  padding-bottom: 36px;
+}
+.pmDesk .pageHeading {
+  padding: 0;
+  margin: 36px 0 26px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pmDesk .pageHeading h1 {
+  font-size: 31px;
+  font-weight: 595;
+  letter-spacing: -1.45px;
+}
+.pmDesk .pageHeading p {
+  font-size: 14px;
+}
+.pmDesk .primary.pmAction {
+  background: #e64e1b;
+  color: white;
+  border: 1px solid #d84716;
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 2px 3px #a3482014;
+}
+.pmDesk .primary.pmAction:hover {
+  background: #cc4114;
+}
+.pmStats,
+.pmSplit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.pmStats {
+  margin-bottom: 20px;
+}
+.pmStats a {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 16px;
+  padding: 21px;
+  transition: 0.2s;
+}
+.pmStats a:hover {
+  transform: translateY(-2px);
+  border-color: var(--warm-border);
+}
+.pmStats a div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 490;
+  color: var(--sub);
+}
+.pmStats a div svg:last-child {
+  margin-left: auto;
+  width: 15px;
+  color: var(--muted);
+}
+.pmStats strong {
+  font-size: 33px;
+  letter-spacing: -1.4px;
+  font-weight: 575;
+}
+.pmStats a:nth-child(2) div svg:first-child {
+  color: var(--green);
+}
+.pmStats a:nth-child(3) div svg:first-child {
+  color: var(--red);
+}
+.pmSplit {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pmBelow {
+  margin-top: 20px;
+}
+.pmOnboard {
+  background:
+    linear-gradient(90deg, #191919 8%, #191919e8 32%, #19191900 80%),
+    url('/art/circuit.webp') right 51%/82% auto no-repeat #191919;
+  color: white;
+  border-radius: 15px;
+  padding: 34px 38px;
+}
+.pmOnboard small {
+  font: 500 10.5px Mono;
+  letter-spacing: 0.1em;
+  color: #ff875e;
+}
+.pmOnboard h2 {
+  color: white;
+  font-size: clamp(26px, 2.5vw, 39px);
+  letter-spacing: -0.055em;
+  font-weight: 525;
+  margin: 11px 0 8px;
+}
+.pmOnboard p {
+  color: #cececa;
+  max-width: 410px;
+}
+.pmOnboard .controls {
+  margin-top: 24px;
+  gap: 22px;
+}
+.pmOnboard .secondary {
+  color: #21211f;
+  background: #fff;
+  border: none;
+}
+.pmOnboard .controls > a + a {
+  color: white;
+  font-size: 13px;
+}
+.pmBlank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  min-height: 187px;
+  padding: 30px 18px;
+}
+.pmBlank p,
+.pmAgent p,
+.pmPrefs p {
+  font-size: 13px;
+}
+.pmMore {
+  margin-left: auto;
+  font-size: 12px;
+  gap: 3px;
+}
+.pmDesk .card {
+  min-width: 0;
+}
+.pmDesk .card > .bar {
+  gap: 10px;
+}
+.pmDesk .bar h2 {
+  font-size: 15px;
+}
+.pmSearch,
+.pmDesk select {
+  border: 1px solid var(--line-bold);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px Geist;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.pmSearch {
+  margin-left: auto;
+  width: clamp(110px, 16vw, 260px);
+}
+.pmDesk .pmSelect {
+  width: max-content;
+  max-width: min(100%, 355px);
+  margin: 0;
+  padding: 11px 12px;
+}
+.pmAgent,
+.pmPrefs > div {
+  display: flex;
+  align-items: center;
+  padding: 21px 24px;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+}
+.pmAgent > div:nth-child(2),
+.pmPrefs > div > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pmAgent p,
+.pmPrefs p {
+  margin-top: 5px;
+}
+.pmPrefs > div:first-child {
+  border: none;
+}
+.pmPrefs p {
+  max-width: 58ch;
+}
+.pmDesk .controls {
+  flex-wrap: wrap;
+}
+.pmDesk .pmArticle {
+  padding: 26px 29px;
+  overflow-wrap: anywhere;
+}
+.pmArticle h2 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  margin-bottom: 12px;
+}
+.pmArticle h2:not(:first-child) {
+  margin-top: 26px;
+}
+.pmArticle h3 {
+  margin: 16px 0 8px;
+}
+.pmArticle h3:first-child {
+  margin-top: 0;
+}
+.pmArticle p {
+  max-width: 90ch;
+  margin: 10px 0 16px;
+}
+.pmArticle pre,
+.pmDesk pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pmMap {
+  background: radial-gradient(var(--line-bold) 0.85px, transparent 1px) 0 0/14px 14px;
+  padding: 20px 5%;
+  display: grid;
+  gap: 16px;
+  max-height: 340px;
+  overflow: auto;
+}
+.pmMap button {
+  display: grid;
+  grid-template-columns: 32% 1fr 32%;
+  gap: 0;
+  min-height: 65px;
+  align-items: center;
+}
+.pmMap b {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line-bold);
+  border-radius: 9px;
+  font-size: 13px;
+  box-shadow: 0 2px 4px #00000007;
+}
+.pmMap b span,
+.pmMap button div span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.pmMap button div {
+  border-bottom: 2px dashed;
+  position: relative;
+  color: var(--red);
+  min-width: 0;
+}
+.pmMap button div.ok {
+  color: var(--green);
+}
+.pmMap button div span {
+  font: 10px Mono;
+  position: absolute;
+  bottom: 6px;
+  left: 3%;
+  width: 94%;
+}
+.pmMap button div svg {
+  position: absolute;
+  right: -2px;
+  top: -7px;
+}
+.pmMap button:hover b {
+  border-color: var(--purple);
+}
+.pmBars {
+  display: flex;
+  height: 196px;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 16px 25px;
+  background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+}
+.pmBars button {
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+  flex-direction: column;
+  max-width: 70px;
+}
+.pmBars i {
+  background: #fb673a;
+  width: 80%;
+  border-radius: 4px 4px 0 0;
+}
+.pmBars .ok {
+  background: #24a87d;
+}
+.pmBars small {
+  font: 10px Mono;
+  color: var(--sub);
+}
+.pmBars button:hover {
+  background: var(--warm);
+}
+.pmLegend {
+  padding: 0 24px 16px;
+  font-size: 12px;
+}
+.pmSplit .saved {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 9px;
+}
+.pmSplit .saved svg:last-child {
+  margin-left: auto;
+}
+.pmSplit .saved small {
+  margin-left: 0;
+}
+@media (max-width: 1250px) {
+  .pmStudio {
+    --side: 200px;
+  }
+  .pmDesk .grid {
+    grid-template-columns: minmax(0, 1fr) 322px;
+  }
+  .pmStats a {
+    padding: 17px;
+  }
+  .pmStats a div svg:last-child {
+    display: none;
+  }
+  .pmDesk .node strong {
+    max-width: 98px;
+  }
+  .pmDesk .scene {
+    padding: 0 12px;
+  }
+  .pmOnboard {
+    background-size: cover;
+  }
+  .pmDesk .checkRow {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1080px) {
+  .pmStudio {
+    --side: 0px;
+  }
+  .pmSide {
+    display: none;
+  }
+  .menuActive .pmSide {
+    display: flex;
+    width: min(84vw, 250px);
+  }
+  .pmMask {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #1414146b;
+  }
+  .pmHamburger,
+  .pmSide > div:first-child button {
+    display: inline-flex;
+  }
+  .pmSide > div:first-child button {
+    padding: 8px;
+  }
+  .pmDesk .pageHeading {
+    margin: 26px 0 20px;
+  }
+}
+@media (max-width: 850px) {
+  .pmStats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .pmDesk .grid,
+  .pmSplit {
+    grid-template-columns: 100%;
+  }
+  .pmAgent,
+  .pmPrefs > div {
+    flex-wrap: wrap;
+  }
+  .pmAgent .controls {
+    width: 100%;
+  }
+  .pmPrefs > div > div {
+    flex-basis: 80%;
+  }
+  .pmDesk .grid .configuration {
+    grid-row: 1;
+  }
+  .pmDesk .pageHeading {
+    align-items: flex-start;
+  }
+  .pmStats a div svg:last-child {
+    display: inline-flex;
+  }
+  .pmOnboard {
+    background-position: 60% center;
+  }
+}
+@media (max-width: 600px) {
+  .pmToolbar {
+    gap: 8px;
+    height: 56px;
+  }
+  .pmToolbar > div {
+    gap: 15px;
+  }
+  .pmToolbar span,
+  .pmToolbar > a,
+  .pmToolbar > svg,
+  .pmStats a div svg:last-child,
+  .pmBars small {
+    display: none;
+  }
+  .pmDesk .pageHeading h1 {
+    font-size: 27px;
+  }
+  .pmDesk .pageHeading p {
+    font-size: 13px;
+  }
+  .pmDesk .pageHeading {
+    gap: 13px;
+  }
+  .pmStats a {
+    padding: 15px;
+    gap: 9px;
+  }
+  .pmStats a div {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .pmStats strong {
+    font-size: 25px;
+  }
+  .pmOnboard {
+    padding: 24px 19px;
+    background:
+      linear-gradient(90deg, #171717fa, #191919a6),
+      url('/art/circuit.webp') center/cover;
+  }
+  .pmOnboard .controls {
+    gap: 14px;
+  }
+  .pmOnboard .controls a {
+    font-size: 12px;
+  }
+  .pmDesk .card > .bar:not(.graph .bar) {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+    padding: 14px;
+  }
+  .pmDesk .bar .pmSearch {
+    width: 48%;
+  }
+  .pmDesk .pmArticle,
+  .pmAgent,
+  .pmPrefs > div {
+    padding: 18px;
+  }
+  .pmDesk .pmArticle pre {
+    font-size: 11px;
+  }
+  .pmDesk .saved {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .pmDesk .saved small {
+    margin: 0;
+  }
+  .pmDesk .saved > svg {
+    margin-left: auto;
+  }
+  .pmBlank {
+    min-height: 150px;
+  }
+  .pmDesk .checkRow {
+    gap: 8px;
+  }
+  .pmDesk .node strong {
+    max-width: 76px;
+  }
+}
+.pmLab select {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  background: var(--tint);
+  color: var(--ink);
+  border: 1px solid var(--line-bold);
+  border-radius: 8px;
+  font: 14px Geist;
+  margin-top: 7px;
+}
+.pmLab .controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.labPath {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--warm);
+  color: var(--purple);
+  padding: 15px 8px;
+  border-radius: 9px;
+  margin: 20px 0;
+  font: 13px Mono;
+}
+.labOutcome {
+  margin-top: 23px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.labOutcome ol {
+  font: 12px/1.8 Mono;
+  padding-left: 24px;
+}
+.pmCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 18px 0;
+}
+.pmCompare div {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  padding: 12px;
+  display: grid;
+  gap: 5px;
+  border-radius: 9px;
+}
+.pmCompare small,
+.pmCompare span {
+  color: var(--sub);
+  font-size: 11px;
+}
+.pmCompare b {
+  font-weight: 580;
+  font-size: 13px;
+}
+.pmEvidence {
+  margin-top: 15px;
+}
+@media (max-width: 960px) {
+  .pageHeading:has(.split) .controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pageHeading:has(.split) {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 490px) {
+  .pageHeading:has(.split) .controls button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .pageHeading:has(.split) .controls > .secondary svg {
+    display: none;
+  }
+  .pageHeading:has(.split) .controls {
+    width: 100%;
+    gap: 6px;
+  }
+}

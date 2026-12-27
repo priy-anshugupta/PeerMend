@@ -1,0 +1,8 @@
+{
+ "version":1,"id":"shop-zone-a-delivery",
+ "caller":{"origin":"http://127.0.0.1:5173","network":"shop","slot":"delivery"},
+ "peer":{"origin":"http://127.0.0.1:5174","action":"quote_fee","effect":"read"},
+ "input":{"zone":"A"},
+ "expect":{"count":1,"status":"succeeded","result":{"zone":"A","currency":"INR","feeMinor":4900}},
+ "limits":{"activeMs":30000,"maxPeerCalls":1}
+}

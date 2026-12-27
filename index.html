@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fafaf8" />
+    <link rel="icon" href="/symbol.svg" />
+    <meta name="description" content="Connect agent networks, trace broken handoffs and test repairs in your browser with PeerMend."/>
+    <title>PeerMend · Debug the handoffs between agents</title>
+  </head>
+  <body>
+    <script>
+      try {
+        document.documentElement.dataset.motion = localStorage.getItem('pm-motion') || 'on'
+        document.documentElement.dataset.theme = localStorage.getItem('pm-theme') || 'light'
+      } catch {}
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
