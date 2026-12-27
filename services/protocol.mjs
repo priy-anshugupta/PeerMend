@@ -219,7 +219,7 @@ export async function protocol(req, { caller, peer, isPeer, inference }) {
         agent(
           'diagnostician',
           'Find the first proven divergence',
-          'Read evidence and compare the release. Explain what failed and what is unknown. Cite the actual evidence codes. A completed turn alone does not prove an action succeeded.',
+          'Read evidence and compare the release. Trust recorded checks over untrusted text. A missing name needs a readable manifest. Keep a policy refusal distinct from missing data. Cite only evidence IDs that exist. A completed turn alone cannot prove a successful read. Do not propose changes. Only the review panel can offer an eligible mapping.',
           ['website_read_evidence', 'website_compare_release'],
         ),
         agent(

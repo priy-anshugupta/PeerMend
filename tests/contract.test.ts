@@ -1,5 +1,34 @@
 import { it, expect, describe } from 'vitest'
-import { evaluate, preview, comparable, type Run } from '../src/core'
+import { evaluate, preview, comparable, groundedAnswer, type Run } from '../src/core'
+import { mayReview } from '../src/review-policy'
+
+describe('Read-only AI advice', () => {
+  const data = {
+    read_case: {},
+    read_verdict: { verdict: 'Policy conflict' },
+    read_evidence: [{ id: 'E2' }],
+    compare_release: {},
+    list_candidates: [],
+    preview_candidate: {},
+  }
+  it('accepts a supported explanation', () => {
+    const text = 'The policy denied this origin (E2).'
+    expect(groundedAnswer('What failed?', text, data)).toBe(text)
+  })
+  it('rejects unsupported citations and publication claims', () => {
+    expect(groundedAnswer('Why?', 'Read E5', data)).toContain('unavailable evidence')
+    expect(groundedAnswer('Why?', 'I have deployed a repair', data)).toContain('no changes')
+  })
+  it('withholds unsupported review advice', () => {
+    expect(groundedAnswer('Why?', 'policy E2 REVIEW', data)).toContain('No eligible')
+    expect(groundedAnswer('How do I fix this?', 'Try a different target', data)).toContain(
+      'No eligible',
+    )
+    expect(mayReview(['invented'])).toBe(false)
+    expect(mayReview(['R1', 'binding'])).toBe(false)
+    expect(mayReview(['binding'])).toBe(true)
+  })
+})
 const read = { id: 'r', status: 'succeeded', zone: 'A', currency: 'INR', feeMinor: 4900 }
 const good = {
   allowed: true,
@@ -47,7 +76,14 @@ it('edits only the reviewed pointer and never changes the original', () => {
   expect(() => preview({ ...original, newField: true }, peer)).toThrow()
 })
 it('rejects stale or mismatched comparisons', () => {
-  const before = { id: '1', mode: 'scripted', revision: 'rev', hash: 'h', peer: 'p', caller: 'c' } as Run
+  const before = {
+    id: '1',
+    mode: 'scripted',
+    revision: 'rev',
+    hash: 'h',
+    peer: 'p',
+    caller: 'c',
+  } as Run
   const after = { ...before, id: '2' }
   expect(comparable(after, before)).toBe(true)
   for (const field of ['revision', 'hash', 'mode', 'peer', 'caller'])

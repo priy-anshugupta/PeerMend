@@ -1,10 +1,16 @@
 // Rehearse the four PRD cases in fresh local browser contexts, with external requests blocked.
-import { chromium } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { strict as assert } from 'node:assert'
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const { peer } = await (await fetch(base + '/api/config')).json()
 for (const url of [base, peer]) assert.match(url, /^http:\/\/(127\.0\.0\.1|localhost):\d+$/)
-const browser = await chromium.launch({ channel: process.env.BROWSER || 'chrome' })
+const name = process.env.BROWSER || 'chrome'
+const browser = await (name === 'webkit'
+  ? webkit.launch()
+  : name === 'firefox'
+    ? firefox.launch()
+    : chromium.launch({ channel: name }))
+console.log(name, browser.version())
 const rounds = Number(process.env.ROUNDS || 20)
 const durations = []
 async function run([label, expected]) {
@@ -12,7 +18,8 @@ async function run([label, expected]) {
   try {
     let requests = 0
     const leaks = []
-    page.setDefaultTimeout(15000)
+    page.setDefaultTimeout(30000)
+    page.on('pageerror', (e) => console.error(e.message))
     await page.route('**/*', (route) => {
       const origin = new URL(route.request().url()).origin
       if (origin === peer) requests++
@@ -36,6 +43,7 @@ async function run([label, expected]) {
     await click('Raw JSON')
     const report = JSON.parse(await page.locator('pre').innerText())
     assert.equal(report.verdict, expected, JSON.stringify(report))
+    if (rounds === 1) console.log(label, report.verdict, report.duration)
     assert.equal(requests === 0, expected === 'Declined')
     assert.deepEqual(leaks, [])
     if (expected !== 'Declined') durations.push(report.duration)

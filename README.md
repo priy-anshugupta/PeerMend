@@ -77,6 +77,8 @@ The moon or sun changes theme. Pause motion from the diagram header. Reduced-mot
 
 ## Tests
 
+See [release validation](docs/VALIDATION.md) for the live-model results, reproducible checks and limitations. The [usability worksheet](docs/USABILITY.md) is for independent testing.
+
 Start the server in another terminal for browser tests. They use an installed Chrome via Playwright Core. Set `BROWSER=msedge` to use Edge. Use `BASE_URL` to target another local deployment.
 
 ```sh

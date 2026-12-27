@@ -143,6 +143,24 @@ export function Home() {
       document.documentElement.dataset.motion === 'off',
   )
   const film = useRef<HTMLVideoElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      toggle(false)
+      menuButton.current?.focus()
+    }
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Element && !event.target.closest('.pmTop')) toggle(false)
+    }
+    document.addEventListener('keydown', dismiss)
+    document.addEventListener('pointerdown', outside)
+    return () => {
+      document.removeEventListener('keydown', dismiss)
+      document.removeEventListener('pointerdown', outside)
+    }
+  }, [menu])
   useEffect(() => {
     document.title = 'PeerMend · Debug the handoffs between agents'
   }, [])
@@ -158,14 +176,9 @@ export function Home() {
     <div className="pmHome">
       <div
         className="pmTop pmLimit"
-        onKeyDown={(event) => {
-          if (menu && event.key === 'Escape') {
-            toggle(false)
-            event.currentTarget.querySelector<HTMLButtonElement>('.pmMenu')?.focus()
-          }
-        }}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) toggle(false)
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+            toggle(false)
         }}
       >
         <Brand />
@@ -181,6 +194,7 @@ export function Home() {
           Open dashboard <ArrowUpRight />
         </a>
         <button
+          ref={menuButton}
           className="pmMenu"
           aria-label="Toggle navigation"
           aria-expanded={menu}

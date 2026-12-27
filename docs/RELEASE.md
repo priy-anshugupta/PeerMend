@@ -3,7 +3,7 @@
 ## Public verification
 
 - [Production site](https://peermend.priy-anshugupta.workers.dev/) and [peer](https://peermend-peer.priy-anshugupta.workers.dev/) on separate Cloudflare Workers.
-- [Official public site checker](conformance-public.txt) passed in scripted mode. The checker skipped its own real-provider request. [Cognizant partner validation](partner-public.txt) confirmed the caller can use the peer network.
+- [Official public site checker](conformance-public.txt) passed including the real model request. See [the detailed results and limits](VALIDATION.md). [Cognizant partner validation](partner-public.txt) confirmed the caller can use the peer network.
 - In a separate Chrome test, the public assistant answered a setup question using Workers AI. With live inference selected in the Playground, the caller reproduced the missing network and then called the repaired peer. The peer invoked its read tool, and PeerMend verified the matching receipt for 4,900 paise.
 - Browser checks on the deployed site covered consent refusal, the wrong-amount case, export, history, monitoring, registry management, ten workspace routes and six viewport sizes. The unrelated third-party network fixtures in the workspace suite were intercepted by the test harness.
 - The application uses the Workers Free account's allowance. The browser does not need an API key. Quota exhaustion can interrupt the live assistant. Guided help and scripted replay remain independent of inference.
@@ -13,14 +13,14 @@
 | Check | Result | Scope |
 | --- | --- | --- |
 | TypeScript and Vite | Pass | Production browser bundle |
-| Vitest | 18 passed | Contract, assertions and repairs |
+| Vitest | 21 passed | Contract, assertions and repairs |
 | Console | Pass | 10 routes × 6 widths, video, registry, monitoring, regression, export and isolation |
 | Connection workbench | Pass | Approvals, link repair, changed files, receipt comparison, history |
 | Playground | Pass | Scenarios, original fault, reviewed repair, incorrect amount, refusal and export |
 | Agent delegation | Pass | Browser tool calls with an intercepted model |
 | Worker entry points | Pass | Two intercepted HTTPS origins with no external network and a simulated model |
 | Wrangler | Pass | Two dry-run bundles, no publishing |
-| Fresh browser repetitions | Pass | One round of four cases, including refusal |
+| Fresh browser repetitions | Pass | 20 Chrome rounds and a four-case round each in WebKit and Firefox |
 | Cognizant checker | [Scripted pass](conformance-local.txt) | Local HTTP with an HTTPS warning. No real-model call by the checker |
 
 The shot set includes the [homepage](home.png), [dashboard](dashboard.png), [workbench](workbench.png), [dark theme](graphite.png), [original failure](failure.png), [review](review.png), [verified repair](verified.png) and [incorrect result](negative-control.png). The last four show the Playground’s synthetic contract.

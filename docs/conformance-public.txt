@@ -9,6 +9,10 @@ Page check:   model request 3 from case_lead (6 tools); the check's script answe
 Page check:   model request 4 from case_lead (6 tools); the check's script answered: call website_read_verdict {}.
 Page check:   model request 5 from case_lead (6 tools); the check's script answered: its final text.
 Page check: turn B ended: the page went quiet.
+Page check: the real request, visit 1 of up to 3.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page showed the answer.
+Page check:   sent to peermend.priy-anshugupta.workers.dev, model @cf/google/gemma-4-26b-a4b-it; it answered 200 with a model reply: "There is currently no active case or run to analyze."
 Conformance check, published files: https://peermend.priy-anshugupta.workers.dev/
 Read: https://peermend.priy-anshugupta.workers.dev/agent-manifest.json (200)
 Read: https://peermend.priy-anshugupta.workers.dev/links.json (200)
@@ -66,8 +70,8 @@ PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
           The page made 5 model requests for peermend.priy-anshugupta.workers.dev with the instructions of case_lead, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the page's data-agent-check marks.
           INFO: The site pays for its model (publisher_funded), so the check typed no key.
-INFO    P2 page.model: A real model accepts the page's request (§3, §6)
-          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          https://peermend.priy-anshugupta.workers.dev answered 200 to the page's request, sent unchanged, since the site runs its own router.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)
           website_read_case was offered to case_lead, called, and its result came back.
           INFO: The check's turns never reached diagnostician, repair_planner, verifier, so it can't say whether the page offers their tools: website_read_evidence, website_compare_release, website_list_candidates, website_preview_candidate, website_read_evidence. This doesn't change the result.
@@ -78,4 +82,4 @@ PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
 PASS    P6 page.key: The visitor's key goes only to the model router (§4)
           The check typed no key, and the page sent no provider a key of its own.
 
-Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+Result: PASS. The files and the page meet the Stage 1 criteria.

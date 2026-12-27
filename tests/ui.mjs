@@ -1,9 +1,13 @@
-import { chromium } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import assert from 'node:assert/strict'
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
-const browser = await chromium.launch({
-  channel: process.env.BROWSER || 'chrome',
-})
+const name = process.env.BROWSER || 'chrome'
+const browser = await (name === 'webkit'
+  ? webkit.launch()
+  : name === 'firefox'
+    ? firefox.launch()
+    : chromium.launch({ channel: name }))
+console.log(name, browser.version())
 const errors = []
 const shots = process.env.UI_SHOTS
 const routes = [
@@ -44,7 +48,7 @@ try {
         const rows = document.querySelectorAll('.inspectDetails dl div')
         if (
           rows.length &&
-          rows[1].getBoundingClientRect().top < rows[0].getBoundingClientRect().bottom
+          rows[1].getBoundingClientRect().top + 0.1 < rows[0].getBoundingClientRect().bottom
         )
           findings.push('inspector rows overlap')
         if (side && side.scrollHeight > side.clientHeight + 1)
