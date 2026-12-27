@@ -85,6 +85,7 @@ npm run check:cloudflare
 npm run test:edge
 npm run test:workspace
 npm run test:console
+npm run test:ui
 npm run test:browser
 npm run test:delegation
 npm run test:repeat
@@ -92,6 +93,7 @@ npm run peermend -- fixtures/zone-a.json candidate
 ```
 
 - Unit tests check the verdict, guarded change and comparison rules.
+- The UI suite checks navigation, scrolling, dialogs and responsive layouts at seven viewport sizes. Set `UI_SHOTS=review` to save desktop and phone previews in `test-results/review`.
 - The browser suite exercises consent, a sandbox repair, patch download, a wrong amount, history, inspector restrictions, guided help and layout widths.
 - The delegation suite intercepts the local chat endpoint with test responses. It checks diagnosis and repair delegation, the two handoff agents and network isolation. The console suite tests the homepage, registry, scheduled checks, filtering, preview separation and ten routes at six widths.
 - The repeat suite blocks external HTTP requests and runs 20 rounds by default. Set `ROUNDS` for shorter runs.
@@ -107,7 +109,7 @@ npm run peermend -- fixtures/zone-a.json candidate
 | `src/Workspace.tsx` and `src/pair.ts` | Generic connection workflow, evidence collection, local patch validation and history |
 | `src/Home.tsx` and `src/Console.tsx` | Homepage, shared navigation, registry, dashboard, monitoring, diagnosis, repair queue, SDK and preferences |
 | `services/ollama.mjs` | Local chat and model status |
-| `src/main.tsx` | Route selection and isolated demo lifecycle |
+| `src/site.tsx` and `src/main.tsx` | Route selection and isolated Playground lifecycle |
 | `src/Workbench.tsx` and `src/Terrain.tsx` | Evidence, assistant, animated handoff and timing chart |
 | `tests/` | Verification scripts and local test doubles |
 

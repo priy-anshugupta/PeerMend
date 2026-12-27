@@ -18,7 +18,6 @@ import {
   Fingerprint,
   Boxes,
 } from 'lucide-react'
-import { askNetwork } from './core'
 
 const steps = [
   [
@@ -86,6 +85,7 @@ function Ask() {
     if (!question.trim() || busy) return
     wait(true)
     try {
+      const { askNetwork } = await import('./core')
       const context = {
         scope:
           'PeerMend product guide. Register HTTPS networks, test manifest and link consistency, monitor in this tab, preview a guarded link patch and compare receipts in Workbench. Playground is isolated.',
@@ -156,7 +156,18 @@ export function Home() {
   }
   return (
     <div className="pmHome">
-      <div className="pmTop pmLimit">
+      <div
+        className="pmTop pmLimit"
+        onKeyDown={(event) => {
+          if (menu && event.key === 'Escape') {
+            toggle(false)
+            event.currentTarget.querySelector<HTMLButtonElement>('.pmMenu')?.focus()
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) toggle(false)
+        }}
+      >
         <Brand />
         <div className={'pmLinks ' + (menu ? 'isOpen' : '')}>
           <button onClick={() => jump('platform')}>Platform</button>
@@ -212,7 +223,7 @@ export function Home() {
             preload="none"
             poster="/art/orbit.webp"
             aria-hidden="true"
-            >
+          >
             <source media="(max-width: 740px)" src="/art/orbit-small.mp4" type="video/mp4" />
             <source src="/art/orbit.mp4" type="video/mp4" />
           </video>

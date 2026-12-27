@@ -241,7 +241,7 @@ export function Inspector({ initial = '' }: { initial?: string }) {
     [pending, confirm] = useState<URL>(),
     [error, fail] = useState(''),
     [loading, wait] = useState(false),
-    [result, set] = useState<unknown>()
+    [result, set] = useState<Awaited<ReturnType<typeof inspectNetwork>>>()
   return (
     <>
       <div className="pageHeading">
@@ -250,63 +250,95 @@ export function Inspector({ initial = '' }: { initial?: string }) {
           <p>Read published configuration without executing a peer agent.</p>
         </div>
       </div>
-      <section className="card inspector">
-        <div className="bar">
-          <ScanSearch />
-          <h2>Inspect public files</h2>
-        </div>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            fail('')
-            set(undefined)
-            try {
-              const url = publicURL(target)
-              if (url.pathname.endsWith('/'))
-                throw Error('Include the exact network name at the end of the URL.')
-              confirm(url)
-            } catch (err) {
-              fail((err as Error).message)
-            }
-          }}
-        >
-          <label>
-            Network URL
-            <input
-              type="url"
-              className="field"
-              placeholder="Enter the full HTTPS network URL"
-              value={target}
-              onChange={(e) => {
-                edit(e.target.value)
-                fail('')
-                set(undefined)
-              }}
-              disabled={loading}
-              required
-            />
-          </label>
-          <p>
-            PeerMend checks the manifest, exact network name and front agent from{' '}
-            <code>{location.origin}</code>. An instrumented caller is required to verify a handoff.
-          </p>
-          <button className="primary" disabled={loading}>
-            <Globe />
-            {loading ? 'Inspecting…' : 'Inspect network'}
-          </button>
-          {error && (
-            <p className="errorText" role="alert">
-              {error}
+      <div className="inspection">
+        <section className="card inspector">
+          <div className="bar">
+            <ScanSearch />
+            <h2>Inspect public files</h2>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              fail('')
+              set(undefined)
+              try {
+                const url = publicURL(target)
+                if (url.pathname.endsWith('/'))
+                  throw Error('Include the exact network name at the end of the URL.')
+                confirm(url)
+              } catch (err) {
+                fail((err as Error).message)
+              }
+            }}
+          >
+            <label>
+              Network URL
+              <input
+                type="url"
+                className="field"
+                placeholder="Enter the full HTTPS network URL"
+                value={target}
+                onChange={(e) => {
+                  edit(e.target.value)
+                  fail('')
+                  set(undefined)
+                }}
+                disabled={loading}
+                required
+              />
+            </label>
+            <p>
+              Use the full network address, including its name. The host must allow reads from{' '}
+              <code>{location.origin}</code>.
             </p>
-          )}
-          {!!result && (
-            <>
-              <h3>Public files loaded</h3>
+            <button className="primary" disabled={loading}>
+              <Globe />
+              {loading ? 'Inspecting…' : 'Inspect network'}
+            </button>
+            {error && (
+              <p className="errorText" role="alert">
+                {error}
+              </p>
+            )}
+          </form>
+        </section>
+        <section className="card inspectDetails" aria-live="polite">
+          <div className="bar">
+            <FileJson />
+            <h2>{result ? 'Public files loaded' : 'What gets checked'}</h2>
+          </div>
+          <dl>
+            <div>
+              <dt>Manifest</dt>
+              <dd>
+                {result ? result.origin : 'Read agent-manifest.json from the network directory.'}
+              </dd>
+            </div>
+            <div>
+              <dt>Network</dt>
+              <dd>
+                {result
+                  ? String(result.network)
+                  : 'Match the last part of the URL to a published network name.'}
+              </dd>
+            </div>
+            <div>
+              <dt>Front agent</dt>
+              <dd>
+                {result
+                  ? String(result.frontAgent)
+                  : 'Confirm the entry agent exists in the network definition.'}
+              </dd>
+            </div>
+          </dl>
+          {result && (
+            <details>
+              <summary>View inspection JSON</summary>
               <pre>{JSON.stringify(result, null, 2)}</pre>
-            </>
+            </details>
           )}
-        </form>
-      </section>
+        </section>
+      </div>
       {pending && (
         <Modal title="Allow public file inspection?" close={() => confirm(undefined)}>
           <p>

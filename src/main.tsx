@@ -1,7 +1,7 @@
 import { Lab } from './Lab'
 import { hosted, aiLabel } from './environment'
 import { useState, useEffect, useRef } from 'react'
-import { createRoot } from 'react-dom/client'
+import type { Root } from 'react-dom/client'
 import { useMachine } from '@xstate/react'
 import { get, set } from 'idb-keyval'
 import {
@@ -39,12 +39,6 @@ import {
   type Variant,
 } from './core'
 import { download, stateText } from './presentation'
-import './styles.css'
-import './studio.css'
-import './workspace.css'
-import { Home } from './Home'
-import './home.css'
-import { Workspace } from './Workspace'
 const pages = ['Workbench', 'Run history', 'Inspector']
 const icons = [Layers3, History, ScanSearch]
 type Panel = 'scenarios' | 'settings' | 'guide' | 'export' | 'contract' | 'clear' | 'graph' | null
@@ -178,10 +172,10 @@ function Demo({
     <>
       <header>
         <div className="shell head">
-          <button className="wordmark" onClick={() => go(0)}>
+          <a className="wordmark" href="/" title="Return to homepage" aria-label="PeerMend home">
             <img src="/symbol.svg" alt="" width="37" height="37" />
             PeerMend
-          </button>
+          </a>
           <nav>
             {pages.map((label, i) => {
               const Icon = icons[i]
@@ -513,11 +507,7 @@ function Demo({
     </>
   )
 }
-async function start() {
-  if (!new URLSearchParams(location.search).has('demo')) {
-    createRoot(document.getElementById('root')!).render(<Site />)
-    return
-  }
+export async function start(root: Root) {
   document.title = 'Playground · PeerMend'
   const { peer } = await (await fetch('/api/config')).json()
   let temporary = false
@@ -525,7 +515,7 @@ async function start() {
     temporary = true
     return undefined
   })
-  createRoot(document.getElementById('root')!).render(
+  root.render(
     <Demo
       peer={peer}
       saved={recent(saved?.runs ?? [])}
@@ -533,20 +523,4 @@ async function start() {
       temporary={temporary}
     />,
   )
-}
-start().catch(() => {
-  document.getElementById('root')!.textContent =
-    'PeerMend could not reach the Playground. Check your connection and reload.'
-})
-function Site() {
-  const [hash, update] = useState(location.hash)
-  useEffect(() => {
-    const route = () => {
-      update(location.hash)
-      window.scrollTo(0, 0)
-    }
-    addEventListener('hashchange', route)
-    return () => removeEventListener('hashchange', route)
-  }, [])
-  return hash.startsWith('#/') && hash.length > 2 ? <Workspace /> : <Home />
 }

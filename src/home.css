@@ -45,7 +45,7 @@
   justify-content: space-between;
 }
 .pmTop {
-  height: 90px;
+  height: 76px;
   position: relative;
   z-index: 3;
   border-bottom: 1px solid #dfdfda;
@@ -110,8 +110,7 @@
   display: grid;
   grid-template-columns: 49% 51%;
   align-items: center;
-  padding: clamp(50px, 5vw, 90px) 0;
-  min-height: min(75vh, 790px);
+  padding: clamp(28px, 4.2svh, 44px) 0 clamp(38px, 5.5svh, 58px);
 }
 .pmKicker,
 .pmArt span,
@@ -151,6 +150,9 @@
   margin: 27px 0 24px;
 }
 .pmHero h1 {
+  font-size: clamp(44px, 5.76vw, 91px);
+  letter-spacing: -0.065em;
+  line-height: 1.045;
   white-space: nowrap;
 }
 .pmHero p {
@@ -164,6 +166,8 @@
   margin-top: 35px;
 }
 .pmArt {
+  width: min(100%, clamp(460px, 74svh, 615px));
+  justify-self: center;
   aspect-ratio: 1.17;
   position: relative;
   isolation: isolate;
@@ -226,7 +230,7 @@
   display: flex;
   text-align: left;
   justify-content: flex-start;
-  padding: 33px 10%;
+  padding: 26px 9%;
   gap: 16px;
   font-size: 19px;
   letter-spacing: -0.65px;
@@ -428,8 +432,7 @@
     padding: 0 14px;
   }
   .pmHero {
-    min-height: 0;
-    padding: 75px 0;
+    padding: 40px 0;
   }
   .pmArt span {
     display: none;
@@ -459,6 +462,8 @@
     flex-direction: column;
     align-items: flex-start;
     top: 100%;
+    box-shadow: 0 14px 28px #191a1912;
+    border-radius: 0 0 14px 14px;
     width: 100%;
     background: #fff;
     border-bottom: 1px solid #ddd;
@@ -481,10 +486,11 @@
     gap: 34px;
   }
   .pmHero {
-    padding: 55px 0 38px;
+    padding: 34px 0 36px;
+    gap: 24px;
   }
   .pmHero h1 {
-    font-size: min(11.8vw, 78px);
+    font-size: min(11.45vw, 78px);
     margin: 20px 0;
   }
   .pmHero p {
@@ -549,7 +555,7 @@
     font-size: 16px;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 420px) {
   .pmButtons a,
   .pmButtons .pmOrange {
     padding: 0 11px;
@@ -562,6 +568,21 @@
   }
   .pmTop .pmBlack svg {
     display: none;
+  }
+}
+@media (max-width: 350px) {
+  .pmLimit {
+    width: 91%;
+  }
+  .pmMenu {
+    padding: 6px;
+  }
+  .pmButtons a,
+  .pmButtons .pmOrange {
+    padding-inline: 8px;
+  }
+  .pmBelt button {
+    gap: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

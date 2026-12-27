@@ -18,6 +18,7 @@
     "test:edge": "node tests/edge.mjs",
     "check:cloudflare": "npm run build && node tools/cloudflare.mjs",
     "publish:cloudflare": "npm run build && node tools/cloudflare.mjs --publish",
+    "test:ui": "node tests/ui.mjs",
     "test:console": "node tests/console.mjs",
     "test:workspace": "node tests/workspace.mjs"
   },

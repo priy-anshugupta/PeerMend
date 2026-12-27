@@ -1,6 +1,6 @@
 import { Baseline } from './Evidence'
 import { hosted, aiLabel } from './environment'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -30,6 +30,7 @@ import {
   X,
   AudioLines,
   History,
+  House,
   Link2,
   Moon,
   Sun,
@@ -41,7 +42,6 @@ import { Brand } from './Home'
 import { Modal } from './Tools'
 import { endpoint, makePatch, networkName, type Integration, type Report } from './pair'
 import { download } from './presentation'
-import './console.css'
 
 export const routes = [
   'workbench',
@@ -102,6 +102,24 @@ export function Frame({
     toggle(false)
     document.title = titles[page] + ' · PeerMend'
   }, [page])
+  const opener = useRef<HTMLButtonElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const desktop = matchMedia('(min-width: 1081px)')
+    const dismiss = () => toggle(false)
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') dismiss()
+    }
+    closeButton.current?.focus()
+    desktop.addEventListener('change', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      desktop.removeEventListener('change', dismiss)
+      document.removeEventListener('keydown', escape)
+      opener.current?.focus({ preventScroll: true })
+    }
+  }, [menu])
   const nav = (index: number) => {
     const Icon = icons[index]
     return (
@@ -119,10 +137,10 @@ export function Frame({
   return (
     <div className={'pmStudio ' + (menu ? 'menuActive' : '')}>
       {menu && <button aria-label="Close menu" className="pmMask" onClick={() => toggle(false)} />}
-      <aside className="pmSide">
+      <aside className="pmSide" id="workspace-menu" aria-label="Workspace navigation">
         <div>
           <Brand />
-          <button aria-label="Close sidebar" onClick={() => toggle(false)}>
+          <button ref={closeButton} aria-label="Close sidebar" onClick={() => toggle(false)}>
             <X />
           </button>
         </div>
@@ -147,12 +165,21 @@ export function Frame({
           </div>
         </div>
       </aside>
-      <div className="pmDesk">
+      <div className="pmDesk" inert={menu}>
         <div className="pmToolbar">
-          <button className="pmHamburger" aria-label="Open menu" onClick={() => toggle(true)}>
+          <button
+            ref={opener}
+            aria-expanded={menu}
+            aria-controls="workspace-menu"
+            className="pmHamburger"
+            aria-label="Open menu"
+            onClick={() => toggle(true)}
+          >
             <Menu />
           </button>
-          <a href="#/dashboard">Workspace</a>
+          <a className="pmHomeLink" href="/" title="Return to homepage">
+            <House /> Home
+          </a>
           <ChevronRight />
           <b>{titles[page]}</b>
           <div>
@@ -285,6 +312,8 @@ function Registry({ agents, setAgents, start, inspect, runs }: Props) {
         ))}
         {!filtered.length && (
           <Blank
+            icon={Boxes}
+            title={agents.length ? undefined : 'No agents registered'}
             text={
               agents.length
                 ? 'No matching agents'
@@ -380,12 +409,23 @@ function Registry({ agents, setAgents, start, inspect, runs }: Props) {
     </>
   )
 }
-function Blank({ text, action }: { text: string; action?: ReactNode }) {
+function Blank({
+  text,
+  action,
+  title,
+  icon: Icon = ScanSearch,
+}: {
+  text: string
+  action?: ReactNode
+  title?: string
+  icon?: typeof ScanSearch
+}) {
   return (
     <div className="pmBlank">
       <div className="pmGlyph">
-        <ScanSearch />
+        <Icon />
       </div>
+      {title && <h3>{title}</h3>}
       <p>{text}</p>
       {action}
     </div>
@@ -460,7 +500,9 @@ function Topology({
       <div className="bar">
         <Network />
         <h2>Connection map</h2>
-        <span className="time">{items.length} links</span>
+        <span className="time">
+          {items.length} {items.length === 1 ? 'link' : 'links'}
+        </span>
       </div>
       <div className="pmMap">
         {items.map((r) => (
@@ -498,7 +540,7 @@ function Docs({ receipt }: Props) {
           Download adapter
         </a>,
       )}
-      <article className="card pmArticle">
+      <article className="card pmArticle pmDocs">
         <h2>01 &nbsp; Publish the network</h2>
         <p>
           Use an HTTPS URL ending with the exact network name. Its parent directory must serve{' '}
@@ -645,7 +687,8 @@ function Preferences({ configure, model, changeTheme, dark, clearRuns, runs, age
           <div>
             <b>Browser data</b>
             <p>
-              {agents.length} registered agents and {runs.length} saved checks. Up to 20 checks for
+              {agents.length} registered {agents.length === 1 ? 'agent' : 'agents'} and{' '}
+              {runs.length} saved {runs.length === 1 ? 'check' : 'checks'}. Up to 20 checks for
               seven days. Manage saved URLs in the registry.
             </p>
           </div>
@@ -696,7 +739,29 @@ export function ConsolePages(p: Props) {
       New integration
     </button>
   )
-  const missing = <Blank text="Run a connection check to get started." action={add} />
+  const missing =
+    page === 7 ? (
+      <Blank
+        icon={Radar}
+        title="No connection to monitor"
+        text="Check a connection in the workbench first. Then choose how often to check it again."
+        action={add}
+      />
+    ) : page === 5 ? (
+      <Blank
+        icon={AudioLines}
+        title="No checks to diagnose"
+        text="Test a connection to see where the handoff stopped and what to try next."
+        action={add}
+      />
+    ) : (
+      <Blank
+        icon={History}
+        title="No traces yet"
+        text="Your first connection check will record each step, its duration and the result."
+        action={add}
+      />
+    )
   if (page === 4) return <Registry {...p} />
   if (page === 8) return <Docs {...p} />
   if (page === 9) return <Preferences {...p} />
@@ -721,7 +786,7 @@ export function ConsolePages(p: Props) {
           ),
         )}
         <div className="card">
-          <div className="bar">
+          <div className="bar pmTraceFilters">
             <History />
             <h2>Checks · {items.length}</h2>
             <input
@@ -827,15 +892,20 @@ export function ConsolePages(p: Props) {
           })}
           {!issues.length && (
             <Blank
+              icon={Wrench}
               text={
                 failures.length
                   ? 'These failures need manual review. No automatic link changes qualify.'
                   : 'No pending link repairs.'
               }
               action={
-                <a href="#/diagnosis">
-                  Review diagnosis <ArrowRight />
-                </a>
+                !runs.length ? (
+                  add
+                ) : (
+                  <a href="#/diagnosis">
+                    Review diagnosis <ArrowRight />
+                  </a>
+                )
               }
             />
           )}
@@ -848,7 +918,7 @@ export function ConsolePages(p: Props) {
           {runs.some((r) => r.preview) ? (
             <Reports items={runs.filter((r) => r.preview)} open={open} />
           ) : (
-            <Blank text="Reviewed changes will appear here after a preview." />
+            <Blank icon={History} text="Reviewed changes will appear here after a preview." />
           )}
         </section>
       </>
@@ -1013,7 +1083,7 @@ export function ConsolePages(p: Props) {
           {runs.length ? (
             <Reports items={runs.slice(0, 4)} open={open} />
           ) : (
-            <Blank text="Your latest traces and previews will appear here." />
+            <Blank icon={History} text="Your latest traces and previews will appear here." />
           )}
         </section>
         <section className="card">
@@ -1025,6 +1095,7 @@ export function ConsolePages(p: Props) {
             <Reports items={failures} open={open} />
           ) : (
             <Blank
+              icon={latest.length ? CheckCircle2 : CircleAlert}
               text={
                 latest.length
                   ? 'All latest published checks passed.'

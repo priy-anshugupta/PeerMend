@@ -404,7 +404,7 @@ export function Workspace() {
                   )}
                 </div>
               </div>
-              <div className="grid">
+              <div className={report || busy ? 'grid hasChecks' : 'grid'}>
                 <div className="left">
                   <Graph {...graph} />
                   {(busy || report) && (
@@ -548,7 +548,7 @@ export function Workspace() {
                 </span>
                 <span className="local">
                   <History />
-                  {runs.length} saved checks
+                  {runs.length} saved {runs.length === 1 ? 'check' : 'checks'}
                 </span>
               </footer>
             </>

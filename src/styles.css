@@ -6,7 +6,8 @@
 }
 @font-face {
   font-family: Mono;
-  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
+    format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
@@ -25,6 +26,25 @@
   color: var(--ink);
   background: #f7f8fc;
   -webkit-font-smoothing: antialiased;
+}
+/* Keep wheel, touch and keyboard scrolling, including in short landscape windows. */
+html,
+.pmSide {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+.pmSide::-webkit-scrollbar {
+  display: none;
+}
+@media (forced-colors: active) {
+  html,
+  .pmSide {
+    scrollbar-width: auto;
+  }
+  html::-webkit-scrollbar,
+  .pmSide::-webkit-scrollbar {
+    display: block;
+  }
 }
 * {
   box-sizing: border-box;
@@ -1036,8 +1056,58 @@ pre {
   height: 34px;
   margin-bottom: 7px;
 }
-.inspector {
-  max-width: 760px;
+.pmLoading {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 10px;
+}
+.inspection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.inspection .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.inspectDetails dl {
+  display: block;
+  background: transparent;
+  margin: 0;
+  padding: 4px 24px;
+}
+.inspectDetails dl div {
+  padding: 14px 0;
+}
+.inspectDetails dl div + div,
+.inspectDetails details {
+  border-top: 1px solid var(--line);
+}
+.inspectDetails dt {
+  color: var(--ink);
+  font-weight: 580;
+}
+.inspectDetails dd {
+  margin: 4px 0 0;
+  font-family: inherit;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.inspectDetails details {
+  padding: 16px 24px;
+  font-size: 13px;
+}
+.inspectDetails summary {
+  color: var(--purple);
+}
+@media (max-width: 850px) {
+  .inspection {
+    grid-template-columns: 100%;
+  }
 }
 .inspector form {
   padding: 25px;

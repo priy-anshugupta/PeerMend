@@ -1,5 +1,5 @@
 .workspace .configuration {
-  align-self: stretch;
+  align-self: start;
 }
 .configuration .bar > svg {
   color: var(--purple);
